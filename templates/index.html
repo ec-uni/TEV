@@ -1,0 +1,151 @@
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+{% endblock %}
+
+{% block extra_js %}
+<script type="module" src="{{ url_for('static', filename='js/index.js') }}" defer></script>
+{% endblock %}
+
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<!-- Toggle between Live and File based analysis -->
+<button id="btn-mode">Live</button>
+
+<div class="uppertext">
+    <span>Dark Mode</span>
+    <label class="switch">
+        <input type="checkbox" id="Theme" name="Theme">
+        <span class="slider"></span>
+    </label>
+
+    <select id="Keyboard-Layout" name="Keyboard-Layout">
+        <option value="QWERTY">QWERTY</option>
+        <option value="Colemak">Colemak</option>
+        <option value="QWERTZ">QWERTZ</option>
+        <option value="Dvorak">Dvorak</option>
+        <option value="Workman">Workman</option>
+        <option value="AZERTY">AZERTY</option>
+        <option value="QZERTY">QZERTY</option>
+    </select>
+
+    <input id="inputfile" type="file" accept=".txt">
+    <button id="benchmark">Run</button>
+	<button id="btn-export">Export</button>
+	<button id="btn-clear">Clear</button>
+</div>
+
+<br>
+<!-- Here is where you type -->
+<textarea id="battlefield" wrap="soft"></textarea>
+
+
+<div class="cont-row">
+    <button id="btn-previous"><p><--</p></button>
+<!-- UI keyboard implementation -->
+    <div class="keyboard cont-col">
+			<div class="keyboard-row cont-row">
+		<div class="keyboard-key escape"><p id="Key1" data-hand="left" data-code="Escape">Escape</p></div>
+		<div class="keyboard-key"><p id="Key2" data-hand="left" data-code="Digit1">1</p></div>
+		<div class="keyboard-key"><p id="Key3" data-hand="left" data-code="Digit2">2</p></div>
+		<div class="keyboard-key"><p id="Key4" data-hand="left" data-code="Digit3">3</p></div>
+		<div class="keyboard-key"><p id="Key5" data-hand="left" data-code="Digit4">4</p></div>
+		<div class="keyboard-key"><p id="Key6" data-hand="left" data-code="Digit5">5</p></div>
+		<div class="keyboard-key"><p id="Key7" data-hand="left" data-code="Digit6">6</p></div>
+		<div class="keyboard-key"><p id="Key8" data-hand="right" data-code="Digit7">7</p></div>
+		<div class="keyboard-key"><p id="Key9" data-hand="right" data-code="Digit8">8</p></div>
+		<div class="keyboard-key"><p id="Key10" data-hand="right"  data-code="Digit9">9</p></div>
+		<div class="keyboard-key"><p id="Key11" data-hand="right" data-code="Digit0">0</p></div>
+		<div class="keyboard-key"><p id="Key12" data-hand="right" data-code="Minus">-</p></div>
+		<div class="keyboard-key"><p id="Key13" data-hand="right" data-code="Equal">=</p></div>
+		<div class="keyboard-key backspace"><p id="Key14" data-hand="right" data-code="Backspace">Backspace</p></div>
+	</div>
+
+	<!-- row 1  -->
+	<div class="keyboard-row cont-row">
+		<div class="keyboard-key tab"><p id="Key15" data-hand="left" data-row="top" data-code="Tab">Tab</p></div>
+		<div class="keyboard-key"><p id="Key16"	data-hand="left" data-row="top"	data-code="KeyQ">q</p></div>
+		<div class="keyboard-key"><p id="Key17"	data-hand="left" data-row="top"	data-code="KeyW">w</p></div>
+		<div class="keyboard-key"><p id="Key18"	data-hand="left" data-row="top"	data-code="KeyE">e</p></div>
+		<div class="keyboard-key"><p id="Key19"	data-hand="left" data-row="top"	data-code="KeyR">r</p></div>
+		<div class="keyboard-key"><p id="Key20"	data-hand="left" data-row="top"	data-code="KeyT">t</p></div>
+		<div class="keyboard-key"><p id="Key21"	data-hand="right" data-row="top" data-code="KeyY">y</p></div>
+		<div class="keyboard-key"><p id="Key22"	data-hand="right" data-row="top" data-code="KeyU">u</p></div>
+		<div class="keyboard-key"><p id="Key23"	data-hand="right" data-row="top" data-code="KeyI">i</p></div>
+		<div class="keyboard-key"><p id="Key24"	data-hand="right" data-row="top" data-code="KeyO">o</p></div>
+		<div class="keyboard-key"><p id="Key25"	data-hand="right" data-row="top" data-code="KeyP">p</p></div>
+		<div class="keyboard-key"><p id="Key26"	data-hand="right" data-row="top" data-code="BracketLeft">[</p></div>
+		<div class="keyboard-key"><p id="Key27"	data-hand="right" data-row="top" data-code="BracketRight">]</p></div>
+		<div class="keyboard-key"><p id="Key28"	data-hand="right" data-row="top" data-code="Backslash">\</p></div>
+	</div>
+
+	<!-- row 2  -->
+	<div class="keyboard-row cont-row">
+		<div class="keyboard-key capslock"><p id="Key29" data-hand="left" data-row="home" data-code="CapsLock">CapsLock</p></div>
+		<div class="keyboard-key"><p id="Key30" data-hand="left" data-row="home" data-code="KeyA">a</p></div>
+		<div class="keyboard-key"><p id="Key31" data-hand="left" data-row="home" data-code="KeyS">s</p></div>
+		<div class="keyboard-key"><p id="Key32" data-hand="left" data-row="home" data-code="KeyD">d</p></div>
+		<div class="keyboard-key"><p id="Key33" data-hand="left" data-row="home" data-code="KeyF">f</p></div>
+		<div class="keyboard-key"><p id="Key34" data-hand="left" data-row="home" data-code="KeyG">g</p></div>
+		<div class="keyboard-key"><p id="Key35" data-hand="right" data-row="home" data-code="KeyH">h</p></div>
+		<div class="keyboard-key"><p id="Key36" data-hand="right" data-row="home" data-code="KeyJ">j</p></div>
+		<div class="keyboard-key"><p id="Key37" data-hand="right" data-row="home" data-code="KeyK">k</p></div>
+		<div class="keyboard-key"><p id="Key38" data-hand="right" data-row="home" data-code="KeyL">l</p></div>
+		<div class="keyboard-key"><p id="Key39" data-hand="right" data-row="home" data-code="Semicolon">ò</p></div>
+		<div class="keyboard-key"><p id="Key40" data-hand="right" data-row="home" data-code="Quote">'</p></div>
+		<div class="keyboard-key enter"><p id="Key41" data-hand="right" data-row="home" data-code="Enter">Enter</p></div>
+	</div>
+
+	<!-- row 3  -->
+	<div class="keyboard-row  cont-row">
+		<div class="keyboard-key shift"><p id="Key42" data-hand="left" data-row="bottom" data-code="ShiftLeft">Shift</p></div>
+		<div class="keyboard-key"><p id="Key43" data-hand="left" data-row="bottom" data-code="KeyZ">z</p></div>
+		<div class="keyboard-key"><p id="Key44" data-hand="left" data-row="bottom" data-code="KeyX">x</p></div>
+		<div class="keyboard-key"><p id="Key45" data-hand="left" data-row="bottom" data-code="KeyC">c</p></div>
+		<div class="keyboard-key"><p id="Key46" data-hand="left" data-row="bottom" data-code="KeyV">v</p></div>
+		<div class="keyboard-key"><p id="Key47" data-hand="left" data-row="bottom" data-code="KeyB">b</p></div>
+		<div class="keyboard-key"><p id="Key48" data-hand="right" data-row="bottom" data-code="KeyN">n</p></div>
+		<div class="keyboard-key"><p id="Key49" data-hand="right" data-row="bottom" data-code="KeyM">m</p></div>
+		<div class="keyboard-key"><p id="Key50" data-hand="right" data-row="bottom" data-code="Comma">,</p></div>
+		<div class="keyboard-key"><p id="Key51" data-hand="right" data-row="bottom" data-code="Period">.</p></div>
+		<div class="keyboard-key"><p id="Key52" data-hand="right" data-row="bottom" data-code="Slash">_</p></div>
+	</div>
+
+	<!-- row 4  -->
+	<div class="keyboard-row cont-row">
+		<div class="keyboard-key control"><p id="Key53" data-hand="left" data-code="ControlLeft">Control</p></div>
+		<div class="keyboard-key"><p id="Key54" data-hand="left" data-code="MetaLeft">Meta</p></div>
+		<div class="keyboard-key"><p id="Key55" data-hand="left" data-code="AltLeft">Alt</p></div>
+		<div class="keyboard-key space"><p id="Key56" data-hand="none" data-code="Space"> </p></div>
+		<div class="keyboard-key"><p id="Key57" data-hand="right" data-code="AltRight">AltGraph</p></div>
+		<div class="keyboard-key"><p id="Key58" data-hand="right" data-code="Fn">Fn</p></div>
+		<div class="keyboard-key control"><p id="Key59" data-hand="right" data-code="ControlRight">Control</p></div>
+	</div>
+
+   
+    </div>
+
+    <button id="btn-next"><p>--></p></button>
+</div>
+
+<!-- Metrics and Statistics -->
+<div class="cont-col bigstats">
+    <div class="stats1 cont-row">
+        <p>Keystrokes</p>
+        <p id="countTotalChars">0</p>
+        <p>Home Row Usage</p>
+        <p id="HomeRowUsage">Unknown</p>
+    </div>
+
+    <div class="stats2 cont-row">
+        <p>Travel Distance</p>
+        <p id="travelDistance">Unknown</p>
+        <p>Right hand usage</p>
+        <p id="HandBalanceRight">Unknown</p>
+        <p>Left Hand usage</p>
+        <p id="HandBalanceLeft">Unknown</p>
+    </div>
+</div>
+
+{% endblock %}

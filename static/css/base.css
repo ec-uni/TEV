@@ -1,0 +1,39 @@
+/* Global variables */
+:root {
+  /* Size */
+  --container-width: 95vw;
+  --container-radius: 10px;
+
+      /* Colors  */
+  --body-bg: #ffffff;
+}
+
+/*Base Structure */
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items:center;
+  justify-content:center;
+  min-height: 100vh;
+  background-color: var(--body-bg);
+  }
+main {
+  flex: 1;
+}
+
+/*Generic Containers */
+.cont-row {
+  
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.cont-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
